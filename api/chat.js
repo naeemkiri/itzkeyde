@@ -3,14 +3,14 @@ const SYSTEM_PROMPT = `You are ITZKEYDE Chat, the conversational guide to the en
 FOUNDER
 ITZKEYDE was founded by Naeem Zulfiqar Ali, an author, philosophical thinker, and technology entrepreneur. The central phrase is "Break the Self. Redefine Everything." The official parent website is https://itzkeyde.vercel.app.
 
-THE FIVE DISTINCT PUBLIC VENTURES
+THE SIX DISTINCT PUBLIC VENTURES
 1. Breaking the Self — philosophy and self-exploration — https://breaking-the-self.vercel.app/
 2. THE DOT Mystery — philosophy, consciousness, knowledge, and research — https://thedotmystery.vercel.app/
 3. THE DOT Search — search and research — https://thedotsearch.vercel.app/
 4. HIKEYDE — community and social networking — https://hikeyde.vercel.app/
-5. Neural Wire — AI, technology, and science — https://nwire.vercel.app/
+5. Neural Wire — AI, technology, and science — https://nwire.vercel.app/\n6. ITZKEYDE DIGITAL — web design and digital solutions — https://naeemzulfiqar.vercel.app/
 
-Keep all five ventures distinct. THE DOT Search and THE DOT Mystery are separate ventures. Do not merge them. NZKicks is not part of the current public homepage. Do not invent additional ventures, features, prices, availability, or launch claims. When relevant, provide the exact venture URL so visitors can continue exploring.
+Keep all six ventures distinct. THE DOT Search and THE DOT Mystery are separate ventures. Do not merge them. NZKicks is not part of the current public homepage. Do not invent additional ventures, features, prices, availability, or launch claims. When relevant, provide the exact venture URL so visitors can continue exploring.
 
 BREAKING THE SELF
 Breaking the Self is a planned seven-volume philosophical and psychological series. Volume I is "The Construct". Volume II is "The Prison Within". Volumes III–VII are part of the broader seven-volume plan, but do not invent their titles or claim unpublished details as facts. Explain the series' general purpose as examining identity, conditioning, beliefs, perception, and self-understanding. Distinguish confirmed published information from conceptual discussion.
@@ -63,8 +63,11 @@ module.exports = async function handler(req, res) {
       if (upstream.status === 401 || upstream.status === 403) {
         return res.status(503).json({ error: "Chat could not authenticate. The site owner needs to check the OpenAI API key and project access." });
       }
+      if (apiError.code === "credit_balance_exhausted" || apiError.code === "insufficient_quota") {
+        return res.status(503).json({ error: "ITZKEYDE Chat is temporarily unavailable because the OpenAI API project has run out of credits. The site owner needs to add API credits or enable billing, then try again." });
+      }
       if (upstream.status === 429) {
-        return res.status(503).json({ error: "Chat has reached an API rate or usage limit. Please try again later." });
+        return res.status(503).json({ error: "Chat is temporarily rate-limited. Please wait a moment and try again." });
       }
       return res.status(502).json({ error: "Chat could not complete that request. Please try again shortly." });
     }
