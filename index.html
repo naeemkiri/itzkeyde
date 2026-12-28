@@ -85,6 +85,19 @@ footer{padding:27px 0 24px}.foot{width:min(var(--max),calc(100% - 44px));margin:
 @media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:76px 0 70px;gap:28px}.hero-copy{font-size:13px}.orbit{max-width:270px;grid-row:1}.hero-content{grid-row:2}.section{padding:62px 0}.section-top{display:block}.section-intro{margin-top:14px}.ai-panel{grid-template-columns:1fr}.ai-action{justify-self:start}.venture{grid-template-columns:30px 1fr 20px;gap:12px;padding:19px 4px}.venture-desc{grid-column:2;grid-row:2}.venture-arrow{grid-column:3;grid-row:1/3}.venture-name{font-size:16px}.ideas{grid-template-columns:1fr}.idea{min-height:180px}.founder{display:block}.founder .action{margin-top:22px}nav{gap:13px;font-size:8px}.head,main,.foot{width:calc(100% - 32px)}}
 @media(max-width:420px){.brand{font-size:12px}.head{width:calc(100% - 24px)}nav{gap:9px;font-size:7px}.hero h1{font-size:58px}.foot{display:block}.socials{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.universe-map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:14px;align-items:stretch}
+.map-node{position:relative;z-index:1;min-height:118px;border:1px solid #333;background:#0d0d0d;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:.22s}
+.map-node:hover,.map-node:focus-visible{border-color:#eee;background:#151515;transform:translateY(-3px);outline:none}
+.map-node small{font:9px "Courier New",monospace;letter-spacing:.13em;color:#777}
+.map-node strong{font-size:15px;font-weight:500;letter-spacing:-.025em}
+.map-node span{font-size:10px;color:#888;line-height:1.5}
+.map-node .map-go{position:absolute;right:14px;top:12px;color:#888;font-size:13px}
+.map-center{grid-column:2;grid-row:2;min-height:138px;border:1px solid #777;background:#eee;color:#111;border-radius:50%;width:138px;height:138px;justify-self:center;align-self:center;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 0 0 12px #ffffff08,0 0 55px #ffffff12}
+.map-center b{font-size:15px;letter-spacing:.16em}.map-center small{font:8px "Courier New",monospace;letter-spacing:.12em;color:#555;margin-top:7px}
+.map-node:nth-child(1){grid-column:1;grid-row:1}.map-node:nth-child(2){grid-column:2;grid-row:1}.map-node:nth-child(3){grid-column:3;grid-row:1}.map-node:nth-child(4){grid-column:1;grid-row:3}.map-node:nth-child(5){grid-column:2;grid-row:3}.map-node:nth-child(6){grid-column:3;grid-row:3}
+.map-caption{font:9px "Courier New",monospace;letter-spacing:.14em;color:#666;text-align:center;text-transform:uppercase;margin:20px 0 0}
+@media(max-width:720px){.universe-map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:9px}.map-center{grid-column:1/3;grid-row:1;width:116px;height:116px;min-height:116px;margin:10px auto 16px}.map-node:nth-child(n){grid-column:auto;grid-row:auto;min-height:112px;padding:14px}.map-node strong{font-size:13px}.map-caption{line-height:1.7}}
 </style>
 </head>
 <body>
@@ -105,7 +118,19 @@ footer{padding:27px 0 24px}.foot{width:min(var(--max),calc(100% - 44px));margin:
 <div><span class="pill">Central gateway · In development</span><h3>ITZKEYDE AI</h3><p>A future-facing intelligence layer for discovering and navigating the ecosystem. For now, use the conversation below as your guide to ITZKEYDE and its ventures.</p></div>
 <a class="action ai-action" href="#conversation">Enter the conversation ↘</a>
 </div>
-<div class="venture-list" aria-label="ITZKEYDE ventures">
+
+<div class="section-top" style="margin-top:42px"><div><div class="section-index">Interactive map / Navigate the ecosystem</div><h2>Find your<br>direction.</h2></div><p class="section-intro">Choose a node to enter a venture. Every path begins at the same central idea.</p></div>
+<div class="universe-map" aria-label="Interactive map of the ITZKEYDE Universe">
+<div class="map-center" aria-label="ITZKEYDE central hub"><b>ITZKEYDE</b><small>THE UNIVERSE</small></div>
+<a class="map-node" href="https://breaking-the-self.vercel.app/" target="_blank" rel="noopener"><small>01 / PHILOSOPHY</small><strong>Breaking the Self</strong><span>Identity, psychology &amp; publishing</span><span class="map-go">↗</span></a>
+<a class="map-node" href="https://thedotmystery.vercel.app/" target="_blank" rel="noopener"><small>02 / RESEARCH</small><strong>The Dot Mystery</strong><span>Observation &amp; consciousness</span><span class="map-go">↗</span></a>
+<a class="map-node" href="https://thedotsearch.vercel.app/" target="_blank" rel="noopener"><small>03 / DISCOVERY</small><strong>The Dot Search</strong><span>Search &amp; knowledge</span><span class="map-go">↗</span></a>
+<a class="map-node" href="https://hikeyde.vercel.app/" target="_blank" rel="noopener"><small>04 / COMMUNITY</small><strong>HIKEYDE</strong><span>People &amp; digital connection</span><span class="map-go">↗</span></a>
+<a class="map-node" href="https://nwire.vercel.app/" target="_blank" rel="noopener"><small>05 / TECHNOLOGY</small><strong>Neural Wire</strong><span>AI &amp; emerging innovation</span><span class="map-go">↗</span></a>
+<a class="map-node" href="https://naeemzulfiqar.vercel.app/" target="_blank" rel="noopener"><small>06 / DIGITAL</small><strong>ITZKEYDE Digital</strong><span>Web design &amp; digital services</span><span class="map-go">↗</span></a>
+</div>
+<p class="map-caption">Six directions · One connected universe</p>
+\n<div class="venture-list" aria-label="ITZKEYDE ventures">
 <a class="venture" href="https://breaking-the-self.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">01</span><span class="venture-name">Breaking the Self</span><span class="venture-desc">Philosophy · Psychology · Publishing</span><span class="venture-arrow">↗</span></a>
 <a class="venture" href="https://thedotmystery.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">02</span><span class="venture-name">The Dot Mystery</span><span class="venture-desc">Consciousness · Inquiry · Original research</span><span class="venture-arrow">↗</span></a>
 <a class="venture" href="https://thedotsearch.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">03</span><span class="venture-name">The Dot Search</span><span class="venture-desc">AI-powered search · Knowledge discovery</span><span class="venture-arrow">↗</span></a>
