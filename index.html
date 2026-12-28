@@ -104,6 +104,23 @@ footer{padding:27px 0 24px}.foot{width:min(var(--max),calc(100% - 44px));margin:
 .map-detail p{font-size:12px;line-height:1.8;color:#999;max-width:600px;margin:0}
 .map-detail .action{flex-shrink:0}
 @media(max-width:720px){.map-detail{display:block;padding:20px}.map-detail .action{margin-top:18px}}
+
+.directory-tools{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center;gap:14px;margin:28px 0 12px;padding:14px 0;border-top:1px solid var(--line)}
+.directory-label,.directory-tools span{font:9px "Courier New",monospace;letter-spacing:.14em;color:#777}
+.directory-tools input{width:100%;min-width:0;background:#0d0d0d;border:1px solid #333;padding:13px 14px;color:#eee;font-size:12px;outline:none}
+.directory-tools input:focus{border-color:#888}
+.venture[hidden]{display:none}
+.library{margin-top:68px}
+.library-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.library-head h3{font-size:clamp(25px,4vw,36px);font-weight:500;letter-spacing:-.055em;margin:10px 0 0}
+.library-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book{border:1px solid var(--line);background:#0c0c0c;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+.book:hover{border-color:#777}
+.book small{font:9px "Courier New",monospace;letter-spacing:.14em;color:#777}
+.book h4{font-size:23px;letter-spacing:-.05em;font-weight:500;margin:22px 0 8px}
+.book p{font-size:12px;line-height:1.8;color:#999;margin:0}
+.book a{font:9px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#ddd;margin-top:22px}
+@media(max-width:720px){.directory-tools{grid-template-columns:1fr auto;gap:9px}.directory-label{grid-column:1/3}.library-head{display:block}.library-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,7 +157,14 @@ footer{padding:27px 0 24px}.foot{width:min(var(--max),calc(100% - 44px));margin:
 <div><span class="section-index" id="mapCategory">PHILOSOPHY / PSYCHOLOGY</span><h3 id="mapTitle">Breaking the Self</h3><p id="mapDescription">A philosophical publishing project exploring identity, thought, perception and the structures that shape the self.</p></div>
 <a class="action secondary" id="mapVisit" href="https://breaking-the-self.vercel.app/" target="_blank" rel="noopener">Visit venture ↗</a>
 </div>
-\n<div class="venture-list" aria-label="ITZKEYDE ventures">
+
+
+<div class="directory-tools">
+<label class="directory-label" for="ventureSearch">SEARCH THE UNIVERSE</label>
+<input id="ventureSearch" type="search" placeholder="Find a venture or discipline…" autocomplete="off">
+<span id="ventureCount" aria-live="polite">06 VENTURES</span>
+</div>
+<div class="venture-list" id="ventureDirectory" aria-label="ITZKEYDE ventures">
 <a class="venture" href="https://breaking-the-self.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">01</span><span class="venture-name">Breaking the Self</span><span class="venture-desc">Philosophy · Psychology · Publishing</span><span class="venture-arrow">↗</span></a>
 <a class="venture" href="https://thedotmystery.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">02</span><span class="venture-name">The Dot Mystery</span><span class="venture-desc">Consciousness · Inquiry · Original research</span><span class="venture-arrow">↗</span></a>
 <a class="venture" href="https://thedotsearch.vercel.app/" target="_blank" rel="noopener"><span class="venture-num">03</span><span class="venture-name">The Dot Search</span><span class="venture-desc">AI-powered search · Knowledge discovery</span><span class="venture-arrow">↗</span></a>
@@ -154,6 +178,14 @@ footer{padding:27px 0 24px}.foot{width:min(var(--max),calc(100% - 44px));margin:
 <div class="ideas">
 <a class="idea" href="https://breaking-the-self.vercel.app/" target="_blank" rel="noopener"><div><small>Philosophy · Book series</small><h3>Breaking the Self</h3><p>An exploration of identity, thought, perception and the structures that shape the self.</p></div><span class="read">Explore the series ↗</span></a>
 <a class="idea" href="https://thedotmystery.vercel.app/" target="_blank" rel="noopener"><div><small>Inquiry · Original research</small><h3>The Dot Mystery</h3><p>A continuing inquiry into observation, awareness and the observer observing itself.</p></div><span class="read">Enter the research ↗</span></a>
+</div>
+
+<div class="library">
+<div class="library-head"><div><div class="section-index">The publishing shelf / Breaking the Self</div><h3>Ideas in print.</h3></div><p class="section-intro">Explore the published volumes in the philosophical book series.</p></div>
+<div class="library-grid">
+<article class="book"><div><small>VOLUME I · THE CONSTRUCT</small><h4>Breaking the Self</h4><p>An inquiry into the constructed self and the ideas that shape identity and perception.</p></div><a href="https://www.amazon.com/dp/B0HQXJVF1S" target="_blank" rel="noopener">Read on Amazon Kindle ↗</a></article>
+<article class="book"><div><small>VOLUME II · THE PRISON WITHIN</small><h4>Breaking the Self</h4><p>The exploration continues, examining the inner structures that constrain thought and experience.</p></div><a href="https://www.amazon.com/dp/B0H4DFJWR8" target="_blank" rel="noopener">Read on Amazon Kindle ↗</a></article>
+</div>
 </div>
 </section>
 <section class="section" id="conversation">
@@ -184,6 +216,10 @@ async function ask(value){const q=value.trim();if(!q||send.disabled)return;sugge
 
 const mapNodes=[...document.querySelectorAll('.map-node')],mapTitle=document.getElementById('mapTitle'),mapCategory=document.getElementById('mapCategory'),mapDescription=document.getElementById('mapDescription'),mapVisit=document.getElementById('mapVisit');
 mapNodes.forEach(node=>node.addEventListener('click',()=>{mapNodes.forEach(item=>item.setAttribute('aria-pressed',String(item===node)));mapTitle.textContent=node.dataset.name;mapCategory.textContent=node.dataset.category;mapDescription.textContent=node.dataset.description;mapVisit.href=node.dataset.url;mapVisit.textContent='Visit '+node.dataset.name+' ↗';}));
+
+
+const ventureSearch=document.getElementById('ventureSearch'),ventureRows=[...document.querySelectorAll('#ventureDirectory .venture')],ventureCount=document.getElementById('ventureCount');
+ventureSearch.addEventListener('input',()=>{const term=ventureSearch.value.trim().toLowerCase();let visible=0;ventureRows.forEach(row=>{const match=row.textContent.toLowerCase().includes(term);row.hidden=!match;if(match)visible++;});ventureCount.textContent=String(visible).padStart(2,'0')+' / 06 VENTURES';});
 
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});suggestions.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>ask(button.textContent)));
 })();
